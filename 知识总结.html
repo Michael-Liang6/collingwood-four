@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>柯林伍德四篇 · 知识总结</title>
+<style>
+:root{--paper:#faf8f1;--ink:#182f2b;--ash:#4d625b;--red:#9b3524;--line:color-mix(in srgb,var(--ink) 20%,transparent);--song:"Times New Roman","Songti SC",STSong,"Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;--ui:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;--top:101px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.68 var(--ui)}
+a{color:inherit;text-decoration:none}
+a:hover,button:hover{color:var(--red)}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+button,input{font:inherit;color:inherit;background:none;padding:0;border:0}
+button{cursor:pointer}
+.shell{width:min(1180px,88%);margin:auto}
+.mast{background:var(--paper);position:sticky;top:0;z-index:5}
+.mast .shell{display:flex;align-items:center;height:var(--top);border-bottom:1.3px solid var(--ink);gap:20px}
+h1{display:flex;align-items:center;font:700 clamp(24px,2.2vw,32px)/1.17 var(--song);margin:0;letter-spacing:.035em;gap:17px}
+h1 small{font:500 16px/1.24 var(--ui);color:var(--red);border-left:1px solid var(--line);letter-spacing:.16em;padding-left:20px}
+.mark{font:700 14px/1.05 var(--song);display:inline-block;color:var(--red);border:1.5px solid var(--red);padding:4px 3px 3px;outline:1px solid var(--red);outline-offset:-3.5px;writing-mode:vertical-rl;letter-spacing:.13em}
+.hMeta{margin-left:auto;color:var(--ash);font-size:13px;letter-spacing:.08em}
+#print,#toc{font:500 14px/1.4 var(--ui);padding:8px 0 8px 20px}
+#toc{display:none}
+main.shell{display:grid;grid-template-columns:minmax(216px,24%) minmax(0,1fr);gap:clamp(48px,7.1vw,106px);align-items:start}
+aside{position:sticky;top:var(--top);height:calc(100vh - var(--top));height:calc(100dvh - var(--top));display:flex;flex-direction:column;padding:34px 0 18px;min-width:0}
+.find{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--ash);padding:6px 0 9px;font-size:15px}
+.find svg{width:19px;flex:0 0 19px;color:var(--ash)}
+input{width:100%;min-width:0}
+input::placeholder{color:var(--ash)}
+.tabs{display:flex;align-items:center;padding:19px 0 13px;gap:19px;font-size:14px}
+.tabs button[aria-pressed=true]{color:var(--red);font-weight:650}
+#count{color:var(--ash);margin-left:auto;font-size:13px;font-variant-numeric:tabular-nums}
+nav{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent;border-top:1px solid var(--line);padding-right:6px}
+nav a{display:grid;grid-template-columns:3.1em 1fr;align-items:baseline;line-height:1.6;padding:13px 1px;border-bottom:1px solid var(--line);font-size:14px}
+nav i{font:italic 16px/1.2 var(--song);color:var(--ash);font-variant-numeric:tabular-nums}
+nav a[aria-current=true],nav a[aria-current=true] i{color:var(--red);font-weight:600}
+nav a span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#stream{width:min(100%,746px);padding:0 0 35vh}
+article{padding:39px 0 31px;scroll-margin-top:var(--top);border-bottom:1px solid var(--line);break-inside:avoid}
+.by{display:flex;align-items:center;gap:14px;font:14px/1.5 var(--ui);color:var(--ash);flex-wrap:wrap}
+.by i{color:var(--red);font:italic 24px/1.2 var(--song);font-variant-numeric:lining-nums}
+.by i:after{content:'';display:inline-block;height:1px;width:32px;background:currentColor;vertical-align:middle;margin-left:14px}
+.by time{font:16px/1.3 "Times New Roman",serif;letter-spacing:.05em}
+h2{font:700 clamp(24px,2.13vw,31px)/1.48 var(--song);margin:13px 0 21px;letter-spacing:.02em;text-wrap:pretty}
+h2 a{display:flex;justify-content:space-between;gap:14px}
+h2 svg{width:18px;height:18px;color:var(--ash);align-self:first baseline;flex:none}
+h2 a span{text-wrap:balance}h2 .run{display:inline-block;max-width:100%;vertical-align:baseline}h2 a:hover svg{color:var(--red)}
+h2 small{display:block;font-size:.76em;font-weight:500;color:var(--ash);margin-top:4px}
+ol{padding:0;margin:0;list-style:none;font:400 clamp(17px,1.43vw,20px)/1.75 var(--song);letter-spacing:.012em}
+li{display:grid;grid-template-columns:2.28em 1fr;margin:12px 0;align-items:start}
+li span{text-wrap:pretty}
+li a{font-weight:700;color:var(--red)}
+li a:hover{text-decoration:underline;text-underline-offset:5px}
+#empty{font-size:16px;margin-top:60px}#empty button{color:var(--red);margin-left:1em}
+dialog{max-width:min(720px,91vw);width:100%;max-height:82dvh;border:1px solid var(--ink);color:var(--ink);background:var(--paper);padding:0;overscroll-behavior:contain}
+dialog::backdrop{background:rgb(24 47 43/.41)}
+body:has(dialog[open]){overflow:hidden}
+dialog header{padding:18px 6%;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);font:500 14px/1.8 var(--ui);color:var(--red)}
+dialog section{padding:24px 6% 36px}
+dialog p{font:18px/1.75 var(--song);margin:0 0 1.5em;white-space:pre-wrap}
+dialog h3{margin:0 0 1em;font:700 23px/1.55 var(--song)}
+dialog section a{color:var(--red);font-size:15px;border-bottom:1px solid;padding-bottom:.22em}
+@media(max-width:880px){
+:root{--top:72px}
+.mast .shell{gap:11px}.shell{width:89%}.mark{font-size:12px}
+main.shell{display:block}#stream{margin:auto}
+h1{gap:9px;font-size:21px}h1 small{font-size:14px;letter-spacing:.05em;padding-left:10px}
+.hMeta,#print,aside{display:none}
+#toc{display:block;margin-left:auto;color:var(--red);padding:8px 0;white-space:nowrap}
+aside.open{display:flex;position:fixed;inset:var(--top) 0 0;z-index:4;padding:20px 5.5vw 16px;background:var(--paper)}
+body:has(aside.open){overflow:hidden}
+.find input{font-size:16px}nav a{font-size:16px}
+article{padding:28px 0 22px}.by{gap:10px;font-size:13px}.by i{font-size:21px}.by i:after{width:22px;margin-left:11px}.by time{font-size:15px}
+h2{margin:11px 0 17px}h2 svg{width:15px;height:15px}
+li{margin:12px 0;grid-template-columns:2.1em 1fr}
+}
+@media(max-width:435px){.mark{display:none}h1{font-size:19px}h1 small{font-size:13px}h2{font-size:23px}#toc{font-size:13px}ol{letter-spacing:0}}
+@media(max-width:368px){h1{font-size:17px}.mast .shell{gap:5px}h1 small{padding-left:6px}}
+@media print{
+@page{size:A4;margin:18mm}
+.mast{position:static}.mast .shell{height:auto;padding-bottom:10pt}.shell{width:100%}
+aside,.mark,#toc,#print,svg,dialog,#empty{display:none!important}
+main.shell{display:block}#stream{width:auto;padding:0}
+article{padding:15pt 0 9pt}.by{font-size:9pt}.by i{font-size:14pt}h2{font-size:16pt;margin:7pt 0}
+li{font-size:12pt;line-height:1.6;margin:6pt 0}
+body,.mast{background:white;color:black}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="shell"><h1><span class="mark" aria-hidden="true">研讀</span>柯林伍德四篇<small>知识总结</small></h1><span class="hMeta">历史哲学　·　1921 — 1930</span><button id="print">打印</button><button id="toc" aria-controls="side" aria-expanded="false">目录</button></div></header>
+<main class="shell">
+<aside id="side">
+<label class="find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="query" placeholder="搜篇名、作者或观点" aria-label="搜篇名、作者或观点"></label>
+<div class="tabs"><span>篇目</span><span id="count" role="status"></span></div>
+<nav aria-label="篇目"><a href="#a1" title="克罗齐的历史哲学"><i>01</i><span>克罗齐的历史哲学</span></a>
+<a href="#a2" title="历史哲学的性质和目的"><i>02</i><span>历史哲学的性质和目的</span></a>
+<a href="#a3" title="历史知识的限度"><i>03</i><span>历史知识的限度</span></a>
+<a href="#a4" title="历史哲学"><i>04</i><span>历史哲学</span></a></nav>
+</aside>
+<div id="stream"><div id="empty" hidden>没有匹配的篇目。<button id="reset">显示全部</button></div><article id="a1" data-group="main" data-auth="R. G. 柯林伍德"><div class="by"><i>01</i><span>R. G. 柯林伍德</span><time>1921</time></div><h2><a href="index.html#read/1/overview" target="_blank" rel="noopener" title="打开原文与逐句分析"><span><span class="run">克罗齐的历史哲学</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 19 19 5m-13 0h13v13"/></svg></a></h2><ol role="list">
+<li><a href="index.html#read/1/p/32" data-key="1-32" data-p="32" aria-label="第一条，查看原文第32段" title="查看原文第 32 段">一、</a><span>克罗齐有时主张哲学与历史同一，有时又把哲学视作历史的一部分。</span></li>
+<li><a href="index.html#read/1/p/13" data-key="1-13" data-p="13" aria-label="第二条，查看原文第13段" title="查看原文第 13 段">二、</a><span>编年史保存较早的片面认识，史家通过批判使这种认识更完整。</span></li>
+<li><a href="index.html#read/1/p/24" data-key="1-24" data-p="24" aria-label="第三条，查看原文第24段" title="查看原文第 24 段">三、</a><span>火器的兴起也是弓术的衰落，胜负本身不足以判定进步。</span></li>
+<li><a href="index.html#read/1/p/39" data-key="1-39" data-p="39" aria-label="第四条，查看原文第39段" title="查看原文第 39 段">四、</a><span>克罗齐在具体的历史研究中更能摆脱自然论的束缚，发挥理念论的长处。</span></li>
+</ol></article>
+<article id="a2" data-group="main" data-auth="R. G. 柯林伍德"><div class="by"><i>02</i><span>R. G. 柯林伍德</span><time>1925</time></div><h2><a href="index.html#read/2/overview" target="_blank" rel="noopener" title="打开原文与逐句分析"><span><span class="run">历史哲学的性质和目的</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 19 19 5m-13 0h13v13"/></svg></a></h2><ol role="list">
+<li><a href="index.html#read/2/p/20" data-key="2-20" data-p="20" aria-label="第一条，查看原文第20段" title="查看原文第 20 段">一、</a><span>历史哲学研究史家如何思考，并追问这种思考何以有效。</span></li>
+<li><a href="index.html#read/2/p/5" data-key="2-5" data-p="5" aria-label="第二条，查看原文第5段" title="查看原文第 5 段">二、</a><span>陶器断代帮助史家辨认罗马遗址，新遗址也可能推翻原有断代。</span></li>
+<li><a href="index.html#read/2/p/13" data-key="2-13" data-p="13" aria-label="第三条，查看原文第13段" title="查看原文第 13 段">三、</a><span>历史的情节就在细节的联系中，抽掉细节便会扭曲情节。</span></li>
+<li><a href="index.html#read/2/p/29" data-key="2-29" data-p="29" aria-label="第四条，查看原文第29段" title="查看原文第 29 段">四、</a><span>史家反过来审视自己看待往事的视点，便进入了哲学反思。</span></li>
+</ol></article>
+<article id="a3" data-group="main" data-auth="R. G. 柯林伍德"><div class="by"><i>03</i><span>R. G. 柯林伍德</span><time>1928</time></div><h2><a href="index.html#read/3/overview" target="_blank" rel="noopener" title="打开原文与逐句分析"><span><span class="run">历史知识的限度</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 19 19 5m-13 0h13v13"/></svg></a></h2><ol role="list">
+<li><a href="index.html#read/3/p/20" data-key="3-20" data-p="20" aria-label="第一条，查看原文第20段" title="查看原文第 20 段">一、</a><span>历史知识的确定性在于能判明现有证据究竟证明了什么。</span></li>
+<li><a href="index.html#read/3/p/7" data-key="3-7" data-p="7" aria-label="第二条，查看原文第7段" title="查看原文第 7 段">二、</a><span>《帕斯顿家书》侥幸留存，更多同类书信或会改变我们对十五世纪的认识。</span></li>
+<li><a href="index.html#read/3/p/12" data-key="3-12" data-p="12" aria-label="第三条，查看原文第12段" title="查看原文第 12 段">三、</a><span>史家即使猜中了往事，也须拿出论争双方都能检验的证据。</span></li>
+<li><a href="index.html#read/3/p/15" data-key="3-15" data-p="15" aria-label="第四条，查看原文第15段" title="查看原文第 15 段">四、</a><span>历史怀疑论划出了认识的界限，史家只能认识在当下留下痕迹的过去。</span></li>
+</ol></article>
+<article id="a4" data-group="main" data-auth="R. G. 柯林伍德"><div class="by"><i>04</i><span>R. G. 柯林伍德</span><time>1930</time></div><h2><a href="index.html#read/4/overview" target="_blank" rel="noopener" title="打开原文与逐句分析"><span><span class="run">历史哲学</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 19 19 5m-13 0h13v13"/></svg></a></h2><ol role="list">
+<li><a href="index.html#read/4/p/45" data-key="4-45" data-p="45" aria-label="第一条，查看原文第45段" title="查看原文第 45 段">一、</a><span>史家追溯过去，最终要解释眼前的世界如何形成。</span></li>
+<li><a href="index.html#read/4/p/19" data-key="4-19" data-p="19" aria-label="第二条，查看原文第19段" title="查看原文第 19 段">二、</a><span>维柯把神话当作文献，借以考察神话产生时的思想与风俗。</span></li>
+<li><a href="index.html#read/4/p/35" data-key="4-35" data-p="35" aria-label="第三条，查看原文第35段" title="查看原文第 35 段">三、</a><span>历史判断把普遍概念用于个别事实，因而同样具有科学的严密性。</span></li>
+<li><a href="index.html#read/4/p/39" data-key="4-39" data-p="39" aria-label="第四条，查看原文第39段" title="查看原文第 39 段">四、</a><span>史家的问题决定哪些材料相关，解释的方法决定它们能否作证。</span></li>
+</ol></article></div>
+</main>
+<dialog aria-labelledby="ptitle"><header><span id="address"></span><button id="close">关闭</button></header><section><h3 id="ptitle"></h3><p id="evidence"></p><a id="open" href="#" target="_blank" rel="noopener">查看原文与句析 ↗</a></section></dialog>
+<script type="application/json" id="sources">{"1-32":"本书屡次谈到哲学与历史的关系，到头来却依然晦暗不明。缘由在于克罗齐在两种见解之间摇摆。他思想中的理念论倾向主张哲学与历史同一，这一点与金蒂利相合（克罗齐在这方面似乎颇多得益于金蒂利）。自然论倾向则主张哲学是历史的一个组成部分。","1-13":"可是现在，理念论者又站出来说话了。尸骸毕竟不单是死物，还是新生命的源泉。编年史也就成了历史成长中不可或缺的一部分。正如一位哲学家所说，思想“像腐生物一样，以自己的尸骸为食”。由此看来，编年史绝非对历史的愚蠢歪曲而已，它对历史本身不可或缺。编年史是历史的一个“环节”。同样，意志是思想的环节，物质是心灵的环节，死亡是生命的环节，错误是真理的环节。错误是思想的否定环节。没有它，肯定的或建设性的环节，即批判，就无从着手。批判在摧毁错误的同时建立真理。历史批判也一样，它吸收、消化编年史，表明编年史并非历史，由此创造出构成历史的思想。这是理念论，却使起初的二元论失去了意义。如今历史与编年史之别，已不在于前者是历史（思想），后者不是历史（意志）。两者都是思想活动，一种是历史，另一种与它同类，只是如今已被取代、搁置一旁，这就是编年史。两者之别在于，一方是思想发展早期的片面真理，另一方是接踵而来的更充分的真理。这里没有二元对立，没有甲与非甲的关系，所以无法用自然论所谓思想与意志这对术语来表示。这里有的是同一发展过程两个阶段之间的辩证关系，而这个过程自始至终既是思考，也是意欲。","1-24":"克罗齐本着同一精神接着阐述他的进步观。历史中既无否定性，换言之，现实世界中既无否定性，一切便都是进步，每一次变化都如他所说，是“从好变得更好”。衰落根本就不存在。凡是看似衰落的事，只消站在正确的立场上看，其实都是进步。不错，这样的立场总是有的，至关紧要的是别忽略它。但相反的立场也存在。同一个变化，从一头看确是进步，从另一头看也确是衰落。说弓术的衰落就是火器的兴起，固然不错，说火器的兴起就是弓术的衰落，也同样不错。两种立场针锋相对，究竟哪一个对？克罗齐断然回答，一个全对，另一个全错。可为什么呢？难道史家有义务始终站在兵强马壮的一边，就因为他们得胜了？难道他总得站在诸神一边反对加图？我们岂不更觉得，诸神恰好因为与加图作对，才显出自己并非真神？史家的职责当然容不得他挑三拣四。他得把每个立场都当作自己的立场，不能仅仅因为一项事业失败了便谴责它。事实是，克罗齐在这里又采取了超验的态度，断言史家心灵之外有一项标准，史家心中生出的各种见解要凭这项标准才得到肯定或遭到谴责。","1-39":"果真如此，假如克罗齐放弃哲学，专心从事历史研究和意大利的教育改革，我们也无须怨叹。读这本书，我们不能不注意到，一转而处理更严格地说属于历史的问题，他的哲学就大为改观。他的其他著作也一样。等他着手评定各个历史时期的价值，便把“历史的肯定性”之类的诡辩安然搁下，或者更确切地说，便准确无误地抓住了其中的真理。他一做起史家来，思想中的自然论成分就自行消散，只剩下纯粹的理念论气息。说克罗齐做史家胜过做哲学家，仍未说准。实情是，他一贯追求的理念论哲学，始终穿不透那层自然论的框架。作为哲学家，他似乎早已把自己牢牢缚在这个框架上，无可挽回。只有等他摆脱专业哲学的种种牵绊，着手做另一类工作，他的理念论哲学才得以自由而充分地发展。至于为什么非得这样改换行当，他很想从哲学与历史本身的性质中找原因。可这是一种错觉，这错觉本身就属于他力图逃离的自然论。他之所以非改换行当不可，真正的原因只在他自己，在于他未能清除自己哲学中的自然论成分。","2-20":"因此，历史哲学研究历史思维。它既要从心理学上分析这种思维的实际过程，也要分析这种思维给自己确立的理想。心灵面对客观世界可以采取多种态度，历史思维是其中之一。这种态度预设有一个由事实构成的世界，构成它的是个别事实而非一般法则。这些事实的存在不以被认识为条件，人即使无从把它们尽数查明，至少也能获得部分的、近似的认识。历史哲学须对这种态度及其预设和蕴涵作批判性的考察，力求弄清它在人类全部经验中的地位、它同其他经验形式的关系、它的起源，以及它何以有效。","2-5":"但它确有现实根据。概括和归纳思维在历史思维中确实占有重要地位。它们并不构成架在历史思维之上的上层建筑，而是内在于历史思维、居于从属地位又不可或缺的要素。历史研究必须拿自己先前的成果作材料，从中得出概括，再借这些概括确定新的事实，否则便无法推进。实际的历史思维不断往返于一般与个别之间，个别是目的，一般是手段。不借助概括，就无从确定任何历史事实。譬如，一个人只有对古代陶器作过归纳研究，才认得出自家花园里有一座罗马别墅的遗址。这种归纳研究本身又以已查明的事实为依据，可是这些事实也从来没有得到最终的确认。譬如，这座罗马别墅的发现，就可能使人怀疑迄今公认的某几类陶器的产地和年代。确定事实和用事实作概括的材料，两者并不能分开来各自独立，一项归历史学，另一项归历史哲学。它们是历史学内部相互衔接、彼此作用的两种要素。历史学充分重视自身的概括活动，便具有科学性。若把两者拆开，一项交给历史学家，另一项交给科学家，结果就会得到一门极不科学的历史学，外加一门极不合乎历史的科学（它愿意的话，尽可自称哲学）。","2-13":"可见，按通行的两种含义来用“历史哲学”一词，都名不副实。任何历史研究在自身展开的过程中，都必然包含概括这一环节。除此之外，设想另有一门以概括为务的历史科学，便是幻觉。想从历史的细节中抽出一条情节，同样是幻觉。情节与细节完全重合，略去一些细节、突出另一些细节所得到的任何情节，恰恰都偏离了历史的情节，成了它的失真版本。这两种观念虽然都错了，第二种却比第一种前进了一步。在历史中寻求情节，意味着看到了历史的个体性，看到每一事件都是一个独一无二、不可替代的整体中独一无二、不可替代的要素。在历史中寻找一般法则的例证，却意味着没有把握历史的个体性，只把每一事件看作某种现成类型的复本，把整体看成一堆杂乱无章的复本。人们有时以为，从历史的个体性进到这种抽象的普遍性，是前进了一步。实情恰好相反，因为个体所体现的并非单纯的特殊性，而是普遍与特殊的综合。换句话说，把历史个体看成独一无二、不可替代的，并不妨碍我们把它看成某一规则的实例。相反，这种看法恰恰在于既看出它是规则的实例，同时又承认它不止是个实例。因此，企图省去无关紧要的部分来揭示普世史的情节，固然归于失败，却比企图发现历史进程反复印证的法则，更切实地把握了历史的意义。","2-29":"因此，历史学家一反思自己的历史思维，就会认识到自己的思维仅有单子的性质。可是单子没有窗户，历史学家单凭历史学家的身份，无法把无穷多种可能的视角协调起来。他只能从一个视角移到另一个视角，永远无法走出自己的视点，把它看作众多单子中的一个。他是一个单子，并非单子论者。换言之，他必然受困于一切知觉都难以避免的“自我中心困境”。原因就在于前文所说的历史学的客观性。历史学家思考自己的对象，不思考自己对这一对象的意识。他从自己的视点出发思考，并不把这一视点本身拿来思考。可是，一旦他反思自己的思想，也就是对自己的思想作哲学思考，便认出自己是一个单子。意识到自己正处在“自我中心困境”中，就已经超越了这一困境。思想返回自身，正视自己同对象究竟是什么关系，便能通过批判地考察自己看待对象所取的视点，超越这一视点。","3-20":"这样看来，历史学根本不可疑。只要把它的对象设想为过去本身，历史至少看上去颇为可疑。若预先把“发生了什么”和“证据证明了什么”分作两回事，那么问“实际发生了什么”，答案必然可疑。问“证据证明了什么”，答案却并不可疑。只要受过历史方法的训练，具备治史的学识，缺了这些谁也不能公正判断[2]，就可以选定一个具体问题，研究某位史家审查特定证据后提出的解答，进而在这个已界定的问题范围内，追问他究竟有没有证明自己的主张。胜任的学者回答这个问题，疑虑不会多于人在任何知识领域回答任何问题时免不了的疑虑。历史研究在形式上的尊严、逻辑上的价值，以及最高意义上的科学价值，就在这一回答的确定性之中。","3-7":"这么说似乎等于彻底放弃历史的确定性。然而这话非说不可。每逢裁断历史争议，我们总要诉诸全部证据。只要不对最熟悉、最明显的事实视而不见，就不难看出，比起运气好些时本可得到的证据，这个“全部”也只是个零头。《帕斯顿家书》对我们了解十五世纪何等重要！它能留存全凭侥幸。倘若时运不同，我们手头这样的书信集也许就有十二部。合起来看，那个时代会大不相同。我们费尽心血，从仅有的史料中榨出最后一点能推得的知识。假使能多得几件史料，也许只消瞥上一眼，原先的推论便告证实或推翻。史家受制于史料有多深，新添的史料能使结论改变得多么彻底，只有亲历研究才能体会。没有亲身经验，便得仔细考察研究的历史。诚然，一项新实验也许会给科学家同样深刻的影响，他却不会因此深感无能为力或徒劳无功。设计关键实验是他的职责，未能做到，是他的过失。史家再努力搜寻史料，到头来还得靠运气，幸亏当初没人把安基拉铭碑（Monumentum Ancyranum）砸碎送进石灰窑，也没人拿帕斯顿家书去厨房引火。","3-12":"现在拿起手术刀。历史怀疑论的主张，绝不只是站在外面糊里糊涂地打量史家工作的产物。上文所述，作者全凭自己从事历史研究的经验写成。这个题目还可以大加铺陈，所写仍会句句切合这番经验最突出的一个特征。读史书、背诵其中的内容，甚至给学生讲授历史时，这个特征会退居幕后，乃至全然隐没。可是，一旦着手研究某个悬而未决的历史难题，同学养深厚、态度诚恳的对手进入学术争论那种和而不同的境地（concordia discors），有一件事你绝不会看漏。那就是我姑且称为游戏规则的东西。头一条规定，“凡是拿不出证据的事，无论多么真实，你也不能说。”能复原实际发生之事的人未必赢。赢家得证明，所有参与者都能取得的证据，经过最彻底的批判，支持的正是他对所发生之事的看法。假定某种看法事实上正确，再假定所有现存证据经过最高明的解释，都指向另一种看法，竟无一支持正确的看法（姑且承认这有可能），那么持正确看法的人就输，另一人就赢。这条规则每个参与者都毫无异议地接受，谁也看得出有道理。除了查明证据经过批判性解释究竟证明了什么，我们没有别的办法知道哪种看法“正确”。一种看法若被界定为“正确却没有证据支持”，依此定义就不可知，不能成为史家追求的目标。与此同时，每一位亲自做这种工作的史家都深知史料有限。他明白自己无法随意增加史料，正如国际象棋手无法凭空变出第三只象。他得用手里的棋子下棋。要是他发现一枚新棋子，也就是引证一项迄今没人用过的史料，就得把它摆上桌，供对手和自己同样使用，然后重开一局。凡有第一手历史研究经验，尤其经历过历史论争这种更尖锐的研究形式的人，对历史怀疑论的种种话题无不熟悉，丝毫不为所扰。经验表明，给这些难题吓住的从来不是习以为常的老练史家，而是某些学派的哲学家。他们信守的理论，看来同这些主张相抵触，至于是否当真抵触，另当别论。","3-15":"现在可以看清历史怀疑论的本职了。它从反面划定历史知识的界限。一切思维中都有一种持久的倾向，有时叫作常人的实在论，即把对象看成“物自身”，看成同我们对它的认识毫无关系、自在独存的东西。这样看来，历史学的对象就只是“过去”，即一切已发生的事件的总和，史家的目的仿佛就在发现过去，查出发生过什么。可一旦实际从事历史思考，史家就发现，离开证据，朝着这个目标他连一步也迈不出。证据是当下存在的东西，人们把它看作过去留下的遗物或痕迹。过去若毫无留痕，史家就永远无法认识它。过去若把自己的痕迹搅得难解难分，姑且这样说，史家也只能尽力理出头绪。单就过去之为过去而言，它完全不可知。能认识的，只有以残迹留存于现在的过去。发现过去本身不可知，这就是怀疑论，它是常人的实在论恒常而必然的对立面。说是对立面，因为二者断言的恰好相反。实在论说，历史学能够而且确已认识过去本身，怀疑论说，历史学既未认识也不能认识它。说是恒常，因为凡真正从事历史思考的人，总会有那个构成历史怀疑论基础的发现。达特和达比图尔的确是一对孪生子。说是必然，因为离了历史怀疑论的限定，历史实在论就全错了，必然荒唐地误解历史知识的限度。","4-45":"最后，既然过去本身并不存在，认识过去本身就不是也不可能是历史学家的目标。作为一个能思考的人，他的目标是认识现在。一切都必须回到这一点，一切都必须围绕这一点展开。但作为历史学家，他所关心的是现在的一个特殊方面，即现在是怎样成为如今这个样子的。在这一意义上，过去是现在的一个方面，或是现在的一种函数。历史学家只要明智地反思自己的工作，换句话说，只要着手探究历史哲学，他眼里的过去就必然如此。","4-19":"维柯走得更远。他深入怀疑论的底层，试图找到比怀疑论本身更深的东西。他探求历史错误的主要根源，发现了几种倾向。人们容易美化古代，迎合本民族的自负心理；历史学家容易以为自己研究的人也一定和自己一样，是学者和思想家；人们还容易认定，文明必定源于“扩散”，早期作者必定知道早期历史的实情。历史学家必须不断诉诸文献证据，提防这些倾向。叙述若不以文献为依据，不受文献检验，便毫无价值。维柯示范了词源学、神话和传说如何用作文献。他既不把传说和神话当作事实来接受，也不把它们当作虚构而摒弃，而是试着把它们解读为文献，借以揭示创造它们的那个时代的思想和风俗。","4-35":"这一观念也可以这样说。一切知识都是历史知识（个别判断），科学则是撇开了个别指涉的历史。除了这一撇开不论的做法，科学所有的，历史无不具有。科学的理性不在“所有 S 都是 P”这一形式，而在谓词 P。P 是一个概念，一个经过充分思考的普遍观念。当我说“亚历山大六世不择手段”时，“不择手段”一词就包含了整整一套道德哲学。说得明白些，除非我能解释自己所谓“不择手段”究竟何指，并解释得令人满意，否则我就没有资格这样说。历史的个别判断以自身谓词的形式包含了科学的普遍性。由此可见，历史学在精确性、理性和可论证性上毫不逊于科学。它具备这一切，还更进了一步，在个别事实中找到了它们的具体体现。","4-39":"一方面是材料，另一方面是解释原则，二者是一切历史思维的两个要素。它们并非先各自存在，随后再结合起来，而是要么同时存在，要么都不存在。历史学家不能先把材料收集好，再着手解释。只有心中有了问题，他才能开始寻找与问题有关的材料。只要他找得到解释的办法，任何东西都可以充当他的材料。历史学家的材料就是整个现在。"}</script>
+<script>
+(()=>{
+const $=q=>document.querySelector(q), all=q=>Array.from(document.querySelectorAll(q)),refs=JSON.parse($('#sources').textContent),rows=all('article'),nav=all('nav a'),tabs=all('.tabs button'),input=$('#query'),popup=$('dialog'),side=$('aside'),toggle=$('#toc');
+const norm=t=>t.toLowerCase().replace(/\s+/g,'');
+const texts=rows.map(x=>norm(x.textContent+' '+x.dataset.auth));
+let group='all',live=-1,frame=false;
+function pane(open){side.classList.toggle('open',open);toggle.textContent=open?'收起':input.value||group!='all'?'筛选 · '+rows.filter(r=>!r.hidden).length:'目录';toggle.setAttribute('aria-expanded',String(open))}
+function update(){
+ frame=false;const top=$('.mast').offsetHeight+innerHeight*.15;
+ let i=rows.findIndex(x=>!x.hidden&&x.getBoundingClientRect().bottom>top);
+ if(i<0)i=rows.findLastIndex(x=>!x.hidden);
+ if(i===live)return;
+ if(live>=0)nav[live].removeAttribute('aria-current');
+ live=i;
+ if(i<0)return;
+ const link=nav[live];link.setAttribute('aria-current','true');
+ const n=$('nav'),a=n.getBoundingClientRect(),b=link.getBoundingClientRect();
+ if(!side.classList.contains('open')&&(b.top<a.top||b.bottom>a.bottom))n.scrollTop+=b.top-a.top-a.height*.26;
+}
+function filter(){
+ let n=0;const bits=input.value.trim().toLowerCase().split(/\s+/);
+ rows.forEach((a,i)=>{const yes=(group==='all'||a.dataset.group===group)&&bits.every(w=>texts[i].includes(w));a.hidden=nav[i].hidden=!yes;if(yes)n++});
+ tabs.forEach(b=>b.setAttribute('aria-pressed',String(group===b.dataset.group)));
+ $('#count').textContent=n+' 篇';$('#empty').hidden=!!n;
+ if(location.hash)history.replaceState(null,'',location.href.split('#')[0]);
+ window.scrollTo(0,0);$('nav').scrollTop=0;update();
+}
+function reset(){group='all';input.value='';filter();pane(false)}
+tabs.forEach(b=>b.onclick=()=>{group=b.dataset.group;filter()});
+input.addEventListener('input',filter);
+input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){const a=nav.find(x=>!x.hidden);if(a)a.click()}});
+$('#reset').onclick=reset;$('#print').onclick=()=>window.print();
+toggle.onclick=()=>{pane(!side.classList.contains('open'));if(side.classList.contains('open')&&live>=0)nav[live].scrollIntoView({block:'nearest'})};
+nav.forEach(a=>a.onclick=()=>pane(false));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!popup.open&&side.classList.contains('open'))pane(false)});
+addEventListener('scroll',()=>{if(!frame){frame=true;requestAnimationFrame(update)}},{passive:true});
+addEventListener('resize',()=>{if(innerWidth>880)pane(false);update()});
+addEventListener('hashchange',()=>{const t=document.getElementById(location.hash.slice(1));if(t&&t.hidden){reset();t.scrollIntoView()}});
+all('li a').forEach(link=>link.addEventListener('click',e=>{
+ if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ e.preventDefault();
+ const a=link.closest('article');
+ $('#address').textContent=a.querySelector('.by i').textContent+'　/　原文第 '+link.dataset.p+' 段';
+ $('#ptitle').textContent=a.querySelector('h2').textContent;
+ $('#evidence').textContent=refs[link.dataset.key];$('#open').href=link.href;
+ popup.showModal();popup.scrollTop=0;
+}));
+$('#close').onclick=()=>popup.close();popup.addEventListener('click',e=>{const r=popup.getBoundingClientRect();if(e.target===popup&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))popup.close()});
+$('#count').textContent=rows.length+' 篇';update();addEventListener('load',()=>requestAnimationFrame(update));
+})();
+</script></body></html>
